@@ -18,6 +18,7 @@ class Config(BaseSettings):
     # API Keys
     CRIME_API_KEY: Optional[str] = Field(default=None, alias="CRIME_API_KEY")
     PROPERTY_API_KEY: Optional[str] = Field(default=None, alias="PROPERTY_API_KEY")
+    ZOOPLA_API_KEY: Optional[str] = Field(default=None, alias="ZOOPLA_API_KEY")
     
     # API URLs
     CRIME_API_BASE_URL: str = Field(
@@ -27,6 +28,10 @@ class Config(BaseSettings):
     PROPERTY_API_BASE_URL: str = Field(
         default="https://landregistry.data.gov.uk",
         alias="PROPERTY_API_BASE_URL"
+    )
+    ZOOPLA_API_BASE_URL: str = Field(
+        default="https://api.zoopla.co.uk/api/v1",
+        alias="ZOOPLA_API_BASE_URL"
     )
     
     # Rate limiting

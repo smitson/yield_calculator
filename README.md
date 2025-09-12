@@ -7,6 +7,8 @@ A comprehensive Python application for property investment analysis, helping inv
 - **Yield Calculations**: Calculate gross yield, net yield, and ROI for rental properties
 - **Void Period Analysis**: Assess the impact of vacancy periods on returns
 - **Crime Data Integration**: Analyze local crime statistics using UK police data
+- **Zoopla Property Data**: Search properties for sale and get rental estimates using Zoopla API
+- **Rental Yield Estimation**: Automatic yield calculation based on market rental estimates
 - **Tenant Desirability Scoring**: Evaluate factors that attract tenants
 - **Scenario Comparison**: Compare multiple investment opportunities
 - **RESTful API**: Well-documented endpoints for all calculations
@@ -72,6 +74,10 @@ uv run yeild-calculator --host 0.0.0.0 --port 5000
 - `POST /api/property/analyze` - Comprehensive property analysis
 - `GET /api/property/crime/<postcode>` - Get crime data for postcode
 - `POST /api/property/validate` - Validate property data
+- `GET /api/property/search` - Search properties for sale via Zoopla API
+- `GET /api/property/rental-estimate` - Get rental estimates for area
+- `POST /api/property/yield-estimate` - Estimate yields based on rental data
+- `GET /api/property/details/<listing_id>` - Get detailed property information
 
 ### Example API Usage
 
@@ -87,7 +93,7 @@ curl -X POST http://localhost:5000/api/yield/calculate \
   }'
 ```
 
-#### Analyze Property
+#### Analyze Property with Zoopla Data
 ```bash
 curl -X POST http://localhost:5000/api/property/analyze \
   -H "Content-Type: application/json" \
@@ -100,7 +106,30 @@ curl -X POST http://localhost:5000/api/property/analyze \
       "purchase_price": 300000
     },
     "include_crime_data": true,
+    "include_rental_estimates": true,
     "include_transport_score": true
+  }'
+```
+
+#### Search Properties for Sale
+```bash
+curl -X GET "http://localhost:5000/api/property/search?postcode=SW1A%201AA&radius=0.5&bedrooms_min=2"
+```
+
+#### Get Rental Estimates
+```bash
+curl -X GET "http://localhost:5000/api/property/rental-estimate?postcode=SW1A%201AA&bedrooms=2&property_type=houses"
+```
+
+#### Estimate Property Yield
+```bash
+curl -X POST http://localhost:5000/api/property/yield-estimate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "purchase_price": 350000,
+    "postcode": "SW1A 1AA",
+    "property_type": "houses",
+    "bedrooms": 2
   }'
 ```
 
@@ -150,14 +179,31 @@ The application uses environment variables for configuration:
 # API Keys
 CRIME_API_KEY=your_crime_api_key
 PROPERTY_API_KEY=your_property_api_key
+ZOOPLA_API_KEY=your_zoopla_api_key
 
 # API URLs
 CRIME_API_BASE_URL=https://data.police.uk/api
 PROPERTY_API_BASE_URL=https://landregistry.data.gov.uk
+ZOOPLA_API_BASE_URL=https://api.zoopla.co.uk/api/v1
 
 # Rate Limiting
 RATE_LIMIT_PER_HOUR=1000
 ```
+
+### Zoopla API Integration
+
+The application integrates with the Zoopla API to provide real-time property data and rental estimates. Key features include:
+
+- **Property Search**: Find properties for sale in specific areas
+- **Rental Estimates**: Get market rental estimates for property types and locations
+- **Yield Calculation**: Automatically calculate potential yields based on purchase price and rental estimates
+- **Fallback Data**: Mock data is provided when API keys are not configured for development/testing
+
+To use the Zoopla integration:
+1. Sign up for a Zoopla API account at https://developer.zoopla.co.uk/
+2. Get your API key
+3. Set the `ZOOPLA_API_KEY` environment variable
+4. The application will automatically use real data instead of mock data
 
 ## Project Structure
 
@@ -178,7 +224,8 @@ yeild_calculator/
 │   │   └── calculator.py
 │   ├── data/               # External data services
 │   │   ├── __init__.py
-│   │   └── crime_service.py
+│   │   ├── crime_service.py
+│   │   └── zoopla_service.py
 │   └── models/             # Data models
 │       ├── __init__.py
 │       └── property.py
