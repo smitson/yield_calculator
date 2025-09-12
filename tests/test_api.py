@@ -229,3 +229,151 @@ class TestPropertyAPI:
         
         assert data['valid'] is False
         assert 'errors' in data
+
+    def test_search_properties(self, client):
+        """Test property search endpoint."""
+        response = client.get('/api/property/search?postcode=SW1A%201AA&radius=0.5')
+        
+        assert response.status_code == 200
+        data = json.loads(response.data)
+        
+        assert 'properties' in data
+        assert 'total_results' in data
+        assert 'postcode' in data
+        assert data['postcode'] == 'SW1A 1AA'
+        assert isinstance(data['properties'], list)
+
+    def test_search_properties_missing_postcode(self, client):
+        """Test property search without postcode."""
+        response = client.get('/api/property/search')
+        
+        assert response.status_code == 400
+        data = json.loads(response.data)
+        assert 'error' in data
+
+    def test_get_rental_estimate(self, client):
+        """Test rental estimate endpoint."""
+        response = client.get('/api/property/rental-estimate?postcode=SW1A%201AA&bedrooms=2')
+        
+        assert response.status_code == 200
+        data = json.loads(response.data)
+        
+        assert 'monthly_rent_low' in data
+        assert 'monthly_rent_high' in data
+        assert 'monthly_rent_average' in data
+        assert 'postcode' in data
+        assert data['postcode'] == 'SW1A 1AA'
+        assert data['bedrooms'] == 2
+
+    def test_get_rental_estimate_missing_postcode(self, client):
+        """Test rental estimate without postcode."""
+        response = client.get('/api/property/rental-estimate')
+        
+        assert response.status_code == 400
+        data = json.loads(response.data)
+        assert 'error' in data
+
+    def test_estimate_yield(self, client):
+        """Test yield estimation endpoint."""
+        payload = {
+            "purchase_price": 350000,
+            "postcode": "SW1A 1AA",
+            "property_type": "houses",
+            "bedrooms": 2
+        }
+        
+        response = client.post(
+            '/api/property/yield-estimate',
+            data=json.dumps(payload),
+            content_type='application/json'
+        )
+        
+        assert response.status_code == 200
+        data = json.loads(response.data)
+        
+        assert 'purchase_price' in data
+        assert 'rental_estimates' in data
+        assert 'yield_estimates' in data
+        assert 'annual_income_estimates' in data
+        
+        # Check yield calculations
+        yield_est = data['yield_estimates']
+        assert 'gross_yield_low' in yield_est
+        assert 'gross_yield_high' in yield_est
+        assert 'gross_yield_average' in yield_est
+
+    def test_estimate_yield_missing_data(self, client):
+        """Test yield estimation with missing required data."""
+        payload = {
+            "purchase_price": 350000
+            # Missing postcode
+        }
+        
+        response = client.post(
+            '/api/property/yield-estimate',
+            data=json.dumps(payload),
+            content_type='application/json'
+        )
+        
+        assert response.status_code == 400
+        data = json.loads(response.data)
+        assert 'error' in data
+
+    def test_get_property_details(self, client):
+        """Test property details endpoint."""
+        response = client.get('/api/property/details/12345678')
+        
+        assert response.status_code == 200
+        data = json.loads(response.data)
+        
+        assert 'listing_id' in data
+        assert data['listing_id'] == '12345678'
+        assert 'price' in data
+        assert 'address' in data
+        assert 'postcode' in data
+
+    def test_analyze_property_with_rental_estimates(self, client):
+        """Test property analysis with rental estimates enabled."""
+        payload = {
+            "property": {
+                "address": "123 Example Street, London",
+                "postcode": "SW1A 1AA",
+                "property_type": "flat",
+                "bedrooms": 2,
+                "purchase_price": 300000
+            },
+            "include_crime_data": True,
+            "include_rental_estimates": True,
+            "include_transport_score": True
+        }
+        
+        response = client.post(
+            '/api/property/analyze',
+            data=json.dumps(payload),
+            content_type='application/json'
+        )
+        
+        assert response.status_code == 200
+        data = json.loads(response.data)
+        
+        assert 'property' in data
+        assert 'analysis' in data
+        analysis = data['analysis']
+        
+        # Should include all requested data
+        assert 'crime' in analysis
+        assert 'rental_estimates' in analysis
+        assert 'yield_estimates' in analysis
+        assert 'transport_score' in analysis
+        
+        # Check rental estimates structure
+        rental_est = analysis['rental_estimates']
+        assert 'monthly_rent_low' in rental_est
+        assert 'monthly_rent_high' in rental_est
+        assert 'monthly_rent_average' in rental_est
+        
+        # Check yield estimates structure
+        yield_est = analysis['yield_estimates']
+        assert 'gross_yield_low' in yield_est
+        assert 'gross_yield_high' in yield_est
+        assert 'gross_yield_average' in yield_est
