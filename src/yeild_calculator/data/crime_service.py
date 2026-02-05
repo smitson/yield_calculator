@@ -29,7 +29,7 @@ class CrimeDataService:
             Dictionary containing crime statistics and analysis
         """
         try:
-            # Get coordinates for postcode (mock implementation)
+            # Get coordinates for postcode via postcodes.io
             lat, lon = self._get_postcode_coordinates(postcode)
             
             # Get crime data from police API
@@ -54,21 +54,29 @@ class CrimeDataService:
             return self._get_mock_crime_data(postcode)
     
     def _get_postcode_coordinates(self, postcode: str) -> tuple[float, float]:
-        """Get latitude and longitude for a postcode.
-        
-        Note: This is a mock implementation. In production, you would use
-        a postcode lookup service like postcodes.io
+        """Get latitude and longitude for a postcode using postcodes.io API.
+
+        Args:
+            postcode: UK postcode to look up
+
+        Returns:
+            Tuple of (latitude, longitude)
+
+        Raises:
+            ValueError: If the postcode is not found or the API returns an error
         """
-        # Mock coordinates for common UK postcodes
-        mock_coordinates = {
-            "SW1A 1AA": (51.4994, -0.1244),  # Westminster
-            "M1 1AA": (53.4808, -2.2426),     # Manchester
-            "B1 1AA": (52.4862, -1.8904),     # Birmingham
-            "LS1 1AA": (53.8008, -1.5491),    # Leeds
-        }
-        
-        # Return mock coordinates or default to London
-        return mock_coordinates.get(postcode, (51.5074, -0.1278))
+        cleaned = postcode.replace(" ", "").upper()
+        url = f"https://api.postcodes.io/postcodes/{cleaned}"
+
+        response = requests.get(url, timeout=10)
+
+        if response.status_code == 200:
+            data = response.json()
+            if data.get("status") == 200 and data.get("result"):
+                result = data["result"]
+                return (result["latitude"], result["longitude"])
+
+        raise ValueError(f"Could not resolve coordinates for postcode: {postcode}")
     
     def _fetch_crimes_at_location(self, lat: float, lon: float) -> List[Dict]:
         """Fetch crime data from police.uk API.
