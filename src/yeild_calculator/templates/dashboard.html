@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Analyse Property{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="navbar-brand">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#g2)"/>
+          <path d="M8 22V14l8-6 8 6v8a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 24v-6h6v6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+        </svg>
+        YieldVision <span class="text-gradient">Pro</span>
+      </a>
+      <div class="navbar-links">
+        <a href="/" class="btn btn-ghost">Home</a>
+        <span class="badge badge-success">3 Free Reports</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="app-main">
+    <div class="container">
+
+      <!-- Assessment form -->
+      <div class="card card-elevated mb-8" id="assess-card">
+        <div class="mb-6">
+          <h1 style="font-size: var(--fs-2xl); font-weight: var(--fw-extra);">Property Viability Assessment</h1>
+          <p style="color: var(--c-text-2); margin-top: var(--sp-2);">Enter a property's details below and we'll analyse it across 8 data sources to tell you if the investment is viable.</p>
+        </div>
+
+        <form id="assess-form" autocomplete="off">
+          <div class="assess-form-grid">
+            <div class="form-group">
+              <label class="form-label" for="postcode">Postcode *</label>
+              <input class="form-input" type="text" id="postcode" name="postcode" placeholder="e.g. SW1A 1AA" required pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\s?[0-9][A-Za-z]{2}">
+              <span class="form-hint">Any valid UK postcode</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="purchase_price">Purchase Price (&pound;) *</label>
+              <input class="form-input" type="number" id="purchase_price" name="purchase_price" placeholder="e.g. 350000" required min="1" step="1000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="property_type">Property Type</label>
+              <select class="form-select" id="property_type" name="property_type">
+                <option value="house">House</option>
+                <option value="flat">Flat / Apartment</option>
+                <option value="terraced">Terraced</option>
+                <option value="semi-detached">Semi-Detached</option>
+                <option value="detached">Detached</option>
+                <option value="bungalow">Bungalow</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bedrooms">Bedrooms</label>
+              <select class="form-select" id="bedrooms" name="bedrooms">
+                <option value="1">1 Bedroom</option>
+                <option value="2" selected>2 Bedrooms</option>
+                <option value="3">3 Bedrooms</option>
+                <option value="4">4 Bedrooms</option>
+                <option value="5">5+ Bedrooms</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="monthly_rent_estimate">Expected Monthly Rent (&pound;)</label>
+              <input class="form-input" type="number" id="monthly_rent_estimate" name="monthly_rent_estimate" placeholder="Optional" min="0" step="50">
+              <span class="form-hint">Leave blank to auto-estimate</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="refurbishment_cost">Refurb Cost (&pound;)</label>
+              <input class="form-input" type="number" id="refurbishment_cost" name="refurbishment_cost" placeholder="0" min="0" step="500" value="0">
+            </div>
+          </div>
+          <div class="assess-form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="assess-btn">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Run Viability Assessment
+            </button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Report area (hidden until results) -->
+      <div id="report-area" style="display:none;"></div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 YieldVision Pro</div>
+      <div class="footer-links">
+        <a href="#">API Docs</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loading-text">Querying UK Police API...</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
