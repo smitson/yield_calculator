@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+{% block title %}YieldVision Pro{% endblock %}
+
+{% block body %}
+<!-- ====== Navbar ====== -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-brand">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="32" height="32" rx="8" fill="url(#g)"/>
+        <path d="M8 22V14l8-6 8 6v8a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 24v-6h6v6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>
+      </svg>
+      YieldVision <span class="text-gradient">Pro</span>
+    </a>
+    <div class="navbar-links">
+      <a href="#features" class="btn btn-ghost">Features</a>
+      <a href="#data-sources" class="btn btn-ghost">Data Sources</a>
+      <a href="#pricing" class="btn btn-ghost">Pricing</a>
+      <a href="/app" class="btn btn-primary">Launch App</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== Hero ====== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">
+      <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="currentColor"/></svg>
+      Trusted by 2,400+ UK property investors
+    </div>
+    <h1>Know Before You Buy.<br><span class="text-gradient">Every Angle. One Report.</span></h1>
+    <p>YieldVision Pro pulls live data from 8 UK government and commercial APIs to give you an instant, scored viability assessment for any property investment.</p>
+    <div class="hero-cta">
+      <a href="/app" class="btn btn-primary btn-xl">Analyse a Property Free</a>
+      <a href="#how-it-works" class="btn btn-secondary btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">8</div>
+        <div class="hero-stat-label">Live Data Sources</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">30s</div>
+        <div class="hero-stat-label">Average Report Time</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">97%</div>
+        <div class="hero-stat-label">Postcode Coverage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Trust Bar ====== -->
+<section class="trust-bar">
+  <div class="container">
+    <p>Powered by official UK data from</p>
+    <div class="trust-logos">
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        HM Land Registry
+      </div>
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        Environment Agency
+      </div>
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        MHCLG (EPC)
+      </div>
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        UK Police Data
+      </div>
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        DLUHC Planning
+      </div>
+      <div class="trust-logo">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect width="14" height="14" rx="3"/></svg>
+        Ofcom / ThinkBroadband
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Features ====== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="text-center mb-12">
+      <div class="badge badge-primary mb-4">Features</div>
+      <h2 class="section-title">Everything you need to invest with confidence</h2>
+      <p class="section-subtitle">Stop guessing. Start investing with data-backed intelligence that covers every factor affecting your returns.</p>
+    </div>
+    <div class="features-grid">
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-primary">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Viability Scoring (0-100)</h3>
+        <p>A single weighted score combining yield potential, crime rates, flood risk, energy efficiency, broadband, planning activity, and price trends. No more spreadsheet guesswork.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-accent">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Flood &amp; Environmental Risk</h3>
+        <p>Real-time Environment Agency flood warnings and monitoring data. Know if a property sits in a flood zone before you make an offer.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-success">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Yield &amp; Market Comparison</h3>
+        <p>Cross-referenced sale and rental data from Rightmove, Zoopla, and Land Registry to calculate realistic gross yield estimates and spot below-market opportunities.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-warning">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Crime &amp; Safety Analysis</h3>
+        <p>12 months of police.uk crime data scored and categorised. Understand the safety profile and how it affects tenant demand and rental values.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-primary">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>EPC &amp; Energy Intelligence</h3>
+        <p>Current and potential energy ratings from the MHCLG EPC database. Identify value-add refurb opportunities and MEES compliance risks.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="feature-icon feature-icon-accent">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Broadband &amp; Connectivity</h3>
+        <p>Superfast and ultrafast availability data. In a post-COVID world, broadband quality is a top-3 factor for tenant desirability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== How It Works ====== -->
+<section class="section-sm" id="how-it-works" style="background: var(--c-surface);">
+  <div class="container">
+    <div class="text-center mb-12">
+      <div class="badge badge-info mb-4">How It Works</div>
+      <h2 class="section-title">From postcode to verdict in 30 seconds</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Enter the details</h3>
+        <p>Postcode, purchase price, property type, and bedrooms. That's it.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>We query 8 APIs</h3>
+        <p>Crime, flood, EPC, planning, Land Registry, broadband, Rightmove, and Zoopla.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>AI scores everything</h3>
+        <p>Each factor is weighted and combined into a single viability score with a clear verdict.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Invest with confidence</h3>
+        <p>Get risks, opportunities, yield estimates, and market comparison in one page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Data Sources ====== -->
+<section class="section" id="data-sources">
+  <div class="container">
+    <div class="text-center mb-12">
+      <div class="badge badge-success mb-4">Data Sources</div>
+      <h2 class="section-title">8 authoritative data sources, one report</h2>
+      <p class="section-subtitle">We pull from UK government open data APIs and leading property portals to give you the full picture.</p>
+    </div>
+    <div class="sources-grid">
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">UK Police API</div><div class="source-type">GOV.UK Open Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">Environment Agency Flood API</div><div class="source-type">GOV.UK Open Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">MHCLG EPC API</div><div class="source-type">GOV.UK Open Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">DLUHC Planning Data</div><div class="source-type">GOV.UK Open Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">HM Land Registry</div><div class="source-type">GOV.UK Open Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-gov"></span>
+        <div><div class="source-name">Ofcom / ThinkBroadband</div><div class="source-type">Regulated Data</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-commercial"></span>
+        <div><div class="source-name">Rightmove</div><div class="source-type">Commercial Portal</div></div>
+      </div>
+      <div class="source-item">
+        <span class="source-dot source-dot-commercial"></span>
+        <div><div class="source-name">Zoopla</div><div class="source-type">Commercial Portal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Pricing ====== -->
+<section class="section-sm" id="pricing" style="background: var(--c-surface);">
+  <div class="container">
+    <div class="text-center mb-12">
+      <div class="badge badge-warning mb-4">Pricing</div>
+      <h2 class="section-title">Simple pricing that scales with you</h2>
+      <p class="section-subtitle">Start free. Upgrade when you're ready. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Free -->
+      <div class="card pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-name">Explorer</div>
+          <div class="pricing-price">&pound;0 <span>/month</span></div>
+          <div class="pricing-desc">Try before you buy</div>
+        </div>
+        <ul class="pricing-features">
+          <li>3 viability reports per month</li>
+          <li>Basic viability score &amp; verdict</li>
+          <li>Crime &amp; flood risk data</li>
+          <li>EPC energy ratings</li>
+          <li>Community support</li>
+        </ul>
+        <a href="/app" class="btn btn-secondary" style="width:100%;">Get Started Free</a>
+      </div>
+      <!-- Pro -->
+      <div class="card pricing-card featured">
+        <div class="pricing-popular">Most Popular</div>
+        <div class="pricing-header">
+          <div class="pricing-name">Investor Pro</div>
+          <div class="pricing-price">&pound;29 <span>/month</span></div>
+          <div class="pricing-desc">For serious property investors</div>
+        </div>
+        <ul class="pricing-features">
+          <li>50 viability reports per month</li>
+          <li>Full scored report with risks &amp; opportunities</li>
+          <li>Rightmove &amp; Zoopla market comparison</li>
+          <li>Land Registry price paid history</li>
+          <li>Broadband &amp; planning data</li>
+          <li>Export reports as PDF</li>
+          <li>Priority email support</li>
+        </ul>
+        <a href="/app" class="btn btn-primary" style="width:100%;">Start 14-Day Free Trial</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="card pricing-card">
+        <div class="pricing-header">
+          <div class="pricing-name">Portfolio</div>
+          <div class="pricing-price">&pound;99 <span>/month</span></div>
+          <div class="pricing-desc">For agencies &amp; portfolio landlords</div>
+        </div>
+        <ul class="pricing-features">
+          <li>Unlimited viability reports</li>
+          <li>Everything in Investor Pro</li>
+          <li>API access for integrations</li>
+          <li>Bulk postcode analysis</li>
+          <li>Portfolio tracking dashboard</li>
+          <li>Custom scoring weights</li>
+          <li>Dedicated account manager</li>
+          <li>Phone &amp; Slack support</li>
+        </ul>
+        <a href="/app" class="btn btn-secondary" style="width:100%;">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="section">
+  <div class="container">
+    <div class="cta-section">
+      <h2>Ready to invest smarter?</h2>
+      <p>Join thousands of UK property investors using data-driven decisions. Your first 3 reports are free.</p>
+      <a href="/app" class="btn-white">Analyse Your First Property</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Footer ====== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>&copy; 2026 YieldVision Pro. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">API Docs</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+</footer>
+{% endblock %}
