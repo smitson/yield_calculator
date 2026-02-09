@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import patch, Mock
 
-from yeild_calculator.data.land_registry_service import LandRegistryService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.land_registry_service import LandRegistryService
+from yield_calculator.core.config import Config
 
 
 class TestLandRegistryService:
@@ -78,7 +78,7 @@ class TestLandRegistryService:
         assert service._map_tenure("leasehold") == "Leasehold"
         assert service._map_tenure("something-else") == "Unknown"
 
-    @patch("yeild_calculator.data.land_registry_service.requests.get")
+    @patch("yield_calculator.data.land_registry_service.requests.get")
     def test_api_failure_returns_mock(self, mock_get):
         mock_get.side_effect = Exception("Connection error")
         service = LandRegistryService()

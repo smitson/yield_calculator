@@ -4,7 +4,7 @@ import pytest
 from decimal import Decimal
 from datetime import datetime
 
-from yeild_calculator.models.property import (
+from yield_calculator.models.property import (
     Property, RentalIncome, PropertyExpenses, VoidPeriod
 )
 

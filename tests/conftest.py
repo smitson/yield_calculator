@@ -4,9 +4,9 @@ import pytest
 from decimal import Decimal
 from datetime import datetime
 
-from yeild_calculator.app import create_app
-from yeild_calculator.core.config import Config
-from yeild_calculator.models.property import Property, RentalIncome, PropertyExpenses
+from yield_calculator.app import create_app
+from yield_calculator.core.config import Config
+from yield_calculator.models.property import Property, RentalIncome, PropertyExpenses
 
 
 class TestConfig(Config):

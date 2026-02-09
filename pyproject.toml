@@ -1,5 +1,5 @@
 [project]
-name = "yeild-calculator"
+name = "yield-calculator"
 version = "0.1.0"
 description = "Property yield calculator for investors with crime data and tenant desirability analysis"
 readme = "README.md"
@@ -31,7 +31,7 @@ dev = [
 ]
 
 [project.scripts]
-yeild-calculator = "yeild_calculator.cli:main"
+yield-calculator = "yield_calculator.cli:main"
 
 [tool.ruff]
 target-version = "py312"
@@ -72,7 +72,7 @@ addopts = [
     "-ra",
     "--strict-markers",
     "--strict-config",
-    "--cov=yeild_calculator",
+    "--cov=yield_calculator",
     "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-report=xml",

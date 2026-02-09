@@ -3,7 +3,7 @@
 from behave import given, when, then, use_step_matcher
 from decimal import Decimal
 
-from yeild_calculator.core.calculator import YieldCalculator
+from yield_calculator.core.calculator import YieldCalculator
 
 # Use parse matcher for better parameter handling
 use_step_matcher("parse")

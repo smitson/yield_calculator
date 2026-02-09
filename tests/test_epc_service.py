@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import patch, Mock
 
-from yeild_calculator.data.epc_service import EPCService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.epc_service import EPCService
+from yield_calculator.core.config import Config
 
 
 class TestEPCService:
@@ -92,7 +92,7 @@ class TestEPCService:
         assert result["potential_energy_rating"] == "B"
         assert result["property_type"] == "House"
 
-    @patch("yeild_calculator.data.epc_service.requests.get")
+    @patch("yield_calculator.data.epc_service.requests.get")
     def test_api_failure_returns_mock(self, mock_get):
         mock_get.side_effect = Exception("Connection error")
         service = EPCService()

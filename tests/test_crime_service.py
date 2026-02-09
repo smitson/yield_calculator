@@ -2,7 +2,7 @@
 
 from unittest.mock import patch, MagicMock
 
-from yeild_calculator.data.crime_service import CrimeDataService
+from yield_calculator.data.crime_service import CrimeDataService
 
 
 class TestGetPostcodeCoordinates:
@@ -11,7 +11,7 @@ class TestGetPostcodeCoordinates:
     def setup_method(self) -> None:
         self.service = CrimeDataService()
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_valid_postcode_returns_coordinates(self, mock_get: MagicMock) -> None:
         """A valid postcode returns the lat/lon from postcodes.io."""
         mock_get.return_value = MagicMock(
@@ -33,7 +33,7 @@ class TestGetPostcodeCoordinates:
             "https://api.postcodes.io/postcodes/SW1A1AA", timeout=10
         )
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_postcode_is_cleaned_before_lookup(self, mock_get: MagicMock) -> None:
         """Spaces are stripped and input is uppercased."""
         mock_get.return_value = MagicMock(
@@ -50,7 +50,7 @@ class TestGetPostcodeCoordinates:
             "https://api.postcodes.io/postcodes/M11AA", timeout=10
         )
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_invalid_postcode_raises_value_error(self, mock_get: MagicMock) -> None:
         """A postcode not found by the API raises ValueError."""
         mock_get.return_value = MagicMock(
@@ -64,7 +64,7 @@ class TestGetPostcodeCoordinates:
         except ValueError as exc:
             assert "INVALID" in str(exc)
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_api_timeout_raises(self, mock_get: MagicMock) -> None:
         """A network timeout propagates as an exception."""
         import requests as req
@@ -77,7 +77,7 @@ class TestGetPostcodeCoordinates:
         except req.Timeout:
             pass
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_empty_result_raises_value_error(self, mock_get: MagicMock) -> None:
         """An API response with status 200 but no result raises ValueError."""
         mock_get.return_value = MagicMock(
@@ -98,7 +98,7 @@ class TestGetCrimeDataFallback:
     def setup_method(self) -> None:
         self.service = CrimeDataService()
 
-    @patch("yeild_calculator.data.crime_service.requests.get")
+    @patch("yield_calculator.data.crime_service.requests.get")
     def test_falls_back_to_mock_on_postcode_error(
         self, mock_get: MagicMock
     ) -> None:
