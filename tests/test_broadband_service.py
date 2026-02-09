@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import patch, Mock
 
-from yeild_calculator.data.broadband_service import BroadbandService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.broadband_service import BroadbandService
+from yield_calculator.core.config import Config
 
 
 class TestBroadbandService:
@@ -73,7 +73,7 @@ class TestBroadbandService:
         assert result["ultrafast_available"] is False
         assert result["broadband_score"] == 6.0
 
-    @patch("yeild_calculator.data.broadband_service.requests.get")
+    @patch("yield_calculator.data.broadband_service.requests.get")
     def test_api_failure_returns_mock(self, mock_get):
         mock_get.side_effect = Exception("Connection error")
         service = BroadbandService()

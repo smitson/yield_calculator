@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import patch, Mock
 
-from yeild_calculator.data.rightmove_service import RightmoveService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.rightmove_service import RightmoveService
+from yield_calculator.core.config import Config
 
 
 class TestRightmoveService:
@@ -79,7 +79,7 @@ class TestRightmoveService:
             )
             assert result["indicative_gross_yield"] == expected_yield
 
-    @patch("yeild_calculator.data.rightmove_service.requests.get")
+    @patch("yield_calculator.data.rightmove_service.requests.get")
     def test_search_api_success(self, mock_get):
         mock_response = Mock()
         mock_response.status_code = 200
@@ -114,7 +114,7 @@ class TestRightmoveService:
         assert result["properties"][0]["price"] == 350000
         assert result["total_results"] == 1
 
-    @patch("yeild_calculator.data.rightmove_service.requests.get")
+    @patch("yield_calculator.data.rightmove_service.requests.get")
     def test_api_failure_returns_mock(self, mock_get):
         mock_get.side_effect = Exception("Connection error")
         config = Config()

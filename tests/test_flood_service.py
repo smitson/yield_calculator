@@ -3,8 +3,8 @@
 import pytest
 from unittest.mock import patch, Mock
 
-from yeild_calculator.data.flood_service import FloodRiskService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.flood_service import FloodRiskService
+from yield_calculator.core.config import Config
 
 
 class TestFloodRiskService:
@@ -76,7 +76,7 @@ class TestFloodRiskService:
         assert result["level"] == "low"
         assert result["score"] == 2.0
 
-    @patch("yeild_calculator.data.flood_service.requests.get")
+    @patch("yield_calculator.data.flood_service.requests.get")
     def test_api_failure_returns_mock(self, mock_get):
         mock_get.side_effect = Exception("Connection error")
         service = FloodRiskService()

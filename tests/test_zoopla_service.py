@@ -4,8 +4,8 @@ import pytest
 from decimal import Decimal
 from unittest.mock import Mock, patch
 
-from yeild_calculator.data.zoopla_service import ZooplaApiService
-from yeild_calculator.core.config import Config
+from yield_calculator.data.zoopla_service import ZooplaApiService
+from yield_calculator.core.config import Config
 
 
 class TestZooplaApiService:
@@ -122,7 +122,7 @@ class TestZooplaApiService:
         assert result[0]["address"] == "123 Test St"
         assert result[0]["bedrooms"] == 2
     
-    @patch('yeild_calculator.data.zoopla_service.requests.get')
+    @patch('yield_calculator.data.zoopla_service.requests.get')
     def test_search_properties_api_success(self, mock_get):
         """Test successful API call for property search."""
         # Mock successful API response
@@ -162,7 +162,7 @@ class TestZooplaApiService:
         assert call_args[1]["params"]["api_key"] == "test_key"
         assert call_args[1]["params"]["postcode"] == "SW1A 1AA"
     
-    @patch('yeild_calculator.data.zoopla_service.requests.get')
+    @patch('yield_calculator.data.zoopla_service.requests.get')
     def test_get_rental_estimate_api_success(self, mock_get):
         """Test successful API call for rental estimate."""
         # Mock successful API response
@@ -195,7 +195,7 @@ class TestZooplaApiService:
         assert call_args[1]["params"]["postcode"] == "SW1A 1AA"
         assert call_args[1]["params"]["bedrooms"] == 2
     
-    @patch('yeild_calculator.data.zoopla_service.requests.get')
+    @patch('yield_calculator.data.zoopla_service.requests.get')
     def test_api_failure_fallback_to_mock(self, mock_get):
         """Test fallback to mock data when API fails."""
         # Mock API failure

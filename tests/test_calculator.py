@@ -3,7 +3,7 @@
 import pytest
 from decimal import Decimal
 
-from yeild_calculator.core.calculator import YieldCalculator
+from yield_calculator.core.calculator import YieldCalculator
 
 
 class TestYieldCalculator:

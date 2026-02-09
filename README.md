@@ -26,7 +26,7 @@ A comprehensive Python application for property investment analysis, helping inv
 1. Clone the repository:
 ```bash
 git clone <repository-url>
-cd yeild_calculator
+cd yield_calculator
 ```
 
 2. Install dependencies using UV:
@@ -51,12 +51,12 @@ uv sync --dev
 
 #### Development Server
 ```bash
-uv run yeild-calculator --debug
+uv run yield-calculator --debug
 ```
 
 #### Production Server
 ```bash
-uv run yeild-calculator --host 0.0.0.0 --port 5000
+uv run yield-calculator --host 0.0.0.0 --port 5000
 ```
 
 ### API Endpoints
@@ -144,7 +144,7 @@ uv run pytest
 
 #### With coverage
 ```bash
-uv run pytest --cov=yeild_calculator --cov-report=html
+uv run pytest --cov=yield_calculator --cov-report=html
 ```
 
 #### BDD Tests with behave
@@ -208,8 +208,8 @@ To use the Zoopla integration:
 ## Project Structure
 
 ```
-yeild_calculator/
-├── src/yeild_calculator/
+yield_calculator/
+├── src/yield_calculator/
 │   ├── __init__.py
 │   ├── app.py              # Flask application factory
 │   ├── cli.py              # Command-line interface

@@ -3,8 +3,8 @@
 import json
 from behave import given, when, then
 
-from yeild_calculator.app import create_app
-from yeild_calculator.models.property import Property
+from yield_calculator.app import create_app
+from yield_calculator.models.property import Property
 
 
 @given('I have a property at postcode "{postcode}"')
